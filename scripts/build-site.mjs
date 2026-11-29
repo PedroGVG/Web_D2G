@@ -50,7 +50,7 @@ function header(page) {
 }
 
 function footer() {
-  return `<footer class="site-footer"><div class="container"><div class="footer-top"><div><a class="brand-link" href="${route('home')}" aria-label="${t('Data2Gain, inicio','Data2Gain, home')}">${brand()}</a><p>${t('Tu juego. Tus datos. Tu siguiente paso.','Your game. Your data. Your next step.')}</p></div><nav aria-label="${t('Enlaces del pie','Footer navigation')}"><a href="${route('players')}">${t('Jugadores','Players')}</a><a href="${route('coaches')}">Coaches</a><a href="${route('academies')}">${t('Academias y federaciones','Academies & federations')}</a><a href="${route('home')}#precios">${t('Precios','Pricing')}</a><a href="mailto:info@data2gain.com">${t('Contacto','Contact')}</a></nav></div><div class="footer-bottom"><span>© 2026 Data2Gain</span><a href="${route('info')}">${t('Información y contacto','Information & contact')}</a><a href="${route('terms')}">${t('Términos y condiciones','Terms & Conditions')}</a><span class="footer-location">${t('Golf, con perspectiva.','A new perspective on golf.')}</span></div></div></footer>
+  return `<footer class="site-footer"><div class="container"><div class="footer-top"><div><a class="brand-link" href="${route('home')}" aria-label="${t('Data2Gain, inicio','Data2Gain, home')}">${brand()}</a><p>${t('Tu juego. Tus datos. Tu siguiente paso.','Your game. Your data. Your next step.')}</p></div><nav aria-label="${t('Enlaces del pie','Footer navigation')}"><a href="${route('players')}">${t('Jugadores','Players')}</a><a href="${route('coaches')}">Coaches</a><a href="${route('academies')}">${t('Academias y federaciones','Academies & federations')}</a><a href="${route('home')}#precios">${t('Precios','Pricing')}</a><a href="mailto:info@data2gain.com">${t('Contacto','Contact')}</a></nav></div><div class="footer-bottom"><span>© 2026 Data2Gain</span><a href="${route('info')}">${t('Información y contacto','Information & contact')}</a><a href="${route('terms')}">${t('Términos y condiciones','Terms & Conditions')}</a><a href="/legal/">${t('Textos legales','Legal')}</a><span class="footer-location">${t('Golf, con perspectiva.','A new perspective on golf.')}</span></div></div></footer>
   <dialog class="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-top"><p id="image-dialog-title">${t('Detalle del producto','Product detail')}</p><button type="button" class="dialog-close" aria-label="${t('Cerrar imagen','Close image')}">×</button></div><img alt=""></dialog>`;
 }
 
@@ -904,12 +904,13 @@ for (const locale of ['es','en']) {
     }
   }
 }
+publicPages.push('/legal/',...['aviso-legal','privacidad','terminos','suscripcion','cookies','condiciones-academias'].map(p=>`/legal/${p}/`));
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publicPages.map(p=>`<url><loc>${origin+p}</loc></url>`).join('')}</urlset>\n`;
 const robots=`User-agent: *\nAllow: /\nDisallow: /backups/\nDisallow: /scripts/\nDisallow: /tests/\nSitemap: ${origin}/sitemap.xml\n`;
 for (const base of [root,path.join(root,'dist')]) {
   await writeFile(path.join(base,'sitemap.xml'),sitemap);
   await writeFile(path.join(base,'robots.txt'),robots);
 }
-for (const dir of ['assets','css','js']) await cp(path.join(root,dir),path.join(root,'dist',dir),{recursive:true});
+for (const dir of ['assets','css','js','legal']) await cp(path.join(root,dir),path.join(root,'dist',dir),{recursive:true});
 for (const filename of (await readdir(root)).filter(n=>/^(favicon.*|apple-touch-icon\.png|icon-.*\.png|site-.*\.webmanifest|\.htaccess)$/.test(n))) await cp(path.join(root,filename),path.join(root,'dist',filename));
 console.log(`Built ${publicPages.length} localized pages + Spanish root. Public output: dist/`);

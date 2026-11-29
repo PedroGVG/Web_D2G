@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { compareRound, benchmarks, round } from '../js/demo-data.mjs';
 
 const dist=fileURLToPath(new URL('../dist/',import.meta.url));
-async function pages(dir=dist){const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){if(['assets','css','js'].includes(entry.name))continue;const p=path.join(dir,entry.name);if(entry.isDirectory())files.push(...await pages(p));else if(entry.name.endsWith('.html'))files.push(p)}return files;}
+async function pages(dir=dist){const files=[];for(const entry of await readdir(dir,{withFileTypes:true})){if(['assets','css','js','legal'].includes(entry.name))continue;const p=path.join(dir,entry.name);if(entry.isDirectory())files.push(...await pages(p));else if(entry.name.endsWith('.html'))files.push(p)}return files;}
 test('Every benchmark compares the same round; returned values cannot mutate the sample',()=>{
   for(const reference of Object.keys(benchmarks)){
     const compared=compareRound(reference);
@@ -105,4 +105,16 @@ test('Root language negotiation and detection redirects Spanish to /es/ and non-
 
   assert.equal(resolveLanguage(['es-ES'],'en'),'en');
   assert.equal(resolveLanguage(['en-US'],'es'),'es');
+});
+test('Legal pages are published under /legal/ with resolvable local links',async()=>{
+  const legal=path.join(dist,'legal');
+  const files=[];for(const entry of await readdir(legal,{withFileTypes:true,recursive:true}))if(entry.name.endsWith('.html'))files.push(path.join(entry.parentPath??entry.path,entry.name));
+  assert.equal(files.length,12);
+  for(const file of files){
+    const html=await readFile(file,'utf8');
+    assert.match(html,/<link rel="canonical" href="https:\/\/data2gain.com\/legal\/[^/]*\/?"/,file);
+    for(const m of html.matchAll(/\bhref="(\/[^"]*)"/g))assert.ok(await stat(path.join(dist,decodeURIComponent(m[1]))).catch(()=>null),`Missing ${m[1]} in ${file}`);
+  }
+  const sitemap=await readFile(path.join(dist,'sitemap.xml'),'utf8');
+  assert.ok(sitemap.includes('https://data2gain.com/legal/privacidad/'));
 });
