@@ -109,7 +109,7 @@ test('Root language negotiation and detection redirects Spanish to /es/ and non-
 test('Legal pages are published under /legal/ with resolvable local links',async()=>{
   const legal=path.join(dist,'legal');
   const files=[];for(const entry of await readdir(legal,{withFileTypes:true,recursive:true}))if(entry.name.endsWith('.html'))files.push(path.join(entry.parentPath??entry.path,entry.name));
-  assert.equal(files.length,12);
+  assert.equal(files.length,14);
   for(const file of files){
     const html=await readFile(file,'utf8');
     assert.match(html,/<link rel="canonical" href="https:\/\/data2gain.com\/legal\/[^/]*\/?"/,file);
