@@ -4,23 +4,38 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/terminos-y-condiciones",
+      "destination": "/legal/terminos/",
+      "permanent": true
+    },
+    {
+      "source": "/es/terminos-y-condiciones",
+      "destination": "/legal/terminos/",
+      "permanent": true
+    },
+    {
       "source": "/terminos",
-      "destination": "/terminos-y-condiciones/",
+      "destination": "/legal/terminos/",
       "permanent": true
     },
     {
       "source": "/terminos-condiciones",
-      "destination": "/terminos-y-condiciones/",
+      "destination": "/legal/terminos/",
+      "permanent": true
+    },
+    {
+      "source": "/en/terms",
+      "destination": "/legal/terms/",
       "permanent": true
     },
     {
       "source": "/terms",
-      "destination": "/en/terms/",
+      "destination": "/legal/terms/",
       "permanent": true
     },
     {
       "source": "/terms-and-conditions",
-      "destination": "/en/terms/",
+      "destination": "/legal/terms/",
       "permanent": true
     },
     {
